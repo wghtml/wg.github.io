@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profut – Camisas de Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #030066; --blue-mid: #0a0099; --blue-light: #e8e6ff;
+  --blue-hover: #04008a; --accent: #FFD600;
+  --gray-50: #f8f8fc; --gray-100: #f0f0f8; --gray-200: #e0e0ee;
+  --gray-400: #9090b0; --gray-600: #606090; --gray-800: #333355;
+  --white: #ffffff; --text: #0a0033; --text2: #555577;
+  --border: #ddddf0; --red: #e02020;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:#fff;color:var(--text);min-height:100vh;}
+
+/* ── HEADER ── */
+header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);padding:0 5%;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1400px;margin:0 auto;}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;letter-spacing:2px;color:var(--blue);text-decoration:none;}
+.logo span{color:var(--blue-mid);}
+nav{display:flex;gap:2rem;align-items:center;}
+nav a{text-decoration:none;color:var(--text2);font-size:.9rem;font-weight:500;transition:color .2s;}
+nav a:hover{color:var(--blue);}
+.header-actions{display:flex;align-items:center;gap:.75rem;}
+.cart-btn{position:relative;background:var(--blue);border:none;color:#fff;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.9rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;transition:background .2s;}
+.cart-btn:hover{background:var(--blue-hover);}
+.cart-count{position:absolute;top:-8px;right:-8px;background:var(--accent);color:var(--blue);border-radius:50%;width:20px;height:20px;font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;}
+
+/* ── HERO ── */
+.hero{background:var(--blue);padding:72px 5%;position:relative;overflow:hidden;}
+.hero::before{content:'PROFUT';position:absolute;top:-10px;right:-20px;font-family:'Barlow Condensed',sans-serif;font-size:18vw;font-weight:900;color:rgba(255,255,255,.04);line-height:1;pointer-events:none;user-select:none;}
+.hero-inner{max-width:1400px;margin:0 auto;position:relative;}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:900;line-height:.95;letter-spacing:-1px;text-transform:uppercase;color:#fff;}
+.hero h1 em{color:var(--accent);font-style:normal;display:block;}
+.hero p{margin-top:1.5rem;max-width:480px;color:rgba(255,255,255,.65);font-size:1.05rem;line-height:1.6;}
+.hero-cta{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;}
+.btn-primary{background:#fff;color:var(--blue);border:none;padding:13px 30px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:1px;cursor:pointer;text-transform:uppercase;transition:all .2s;}
+.btn-primary:hover{background:var(--accent);}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:13px 30px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:1px;cursor:pointer;text-transform:uppercase;transition:all .2s;}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08);}
+.hero-stats{display:flex;gap:3rem;margin-top:2.5rem;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;}
+.stat strong{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:900;color:var(--accent);line-height:1;}
+.stat span{font-size:.82rem;color:rgba(255,255,255,.55);margin-top:4px;}
+
+/* ── FILTERS ── */
+.filters-bar{background:#fff;padding:1rem 5%;border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:90;}
+.filters-inner{max-width:1400px;margin:0 auto;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+.filter-label{font-size:.75rem;color:var(--gray-400);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.filter-chips{display:flex;gap:.4rem;flex-wrap:wrap;}
+.chip{background:var(--gray-50);border:1.5px solid var(--border);color:var(--text2);padding:5px 14px;border-radius:20px;font-size:.82rem;cursor:pointer;transition:all .15s;font-weight:500;}
+.chip:hover{border-color:var(--blue);color:var(--blue);}
+.chip.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;}
+.search-wrap{margin-left:auto;position:relative;}
+.search-input{background:var(--gray-50);border:1.5px solid var(--border);color:var(--text);padding:8px 14px 8px 38px;border-radius:8px;font-size:.88rem;font-family:'Barlow',sans-serif;width:210px;outline:none;transition:border-color .2s;}
+.search-input:focus{border-color:var(--blue);}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:.95rem;pointer-events:none;}
+
+/* ── PRODUCTS GRID ── */
+.products-section{padding:2.5rem 5%;background:var(--gray-50);}
+.products-header{max-width:1400px;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.products-header h2{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue);}
+.products-count{color:var(--gray-400);font-size:.88rem;}
+.grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;}
+.product-card{background:#fff;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .22s;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(3,0,102,.1);border-color:var(--blue);}
+.product-img{width:100%;aspect-ratio:1;background:var(--gray-100);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.product-card:hover .product-img img{transform:scale(1.04);}
+.product-img .jersey-emoji{font-size:4.5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.15));}
+.badge-new,.badge-promo{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;z-index:2;}
+.badge-new{background:var(--blue);color:#fff;}
+.badge-promo{background:var(--accent);color:var(--blue);}
+.badge-custom{position:absolute;bottom:10px;right:10px;background:rgba(3,0,102,.85);color:#fff;padding:3px 9px;border-radius:4px;font-size:.68rem;letter-spacing:.5px;}
+.product-info{padding:.9rem 1.1rem 1.1rem;}
+.product-league{font-size:.7rem;color:var(--blue);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+.product-name{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;line-height:1.2;margin-bottom:5px;color:var(--text);}
+.product-meta{font-size:.78rem;color:var(--gray-400);margin-bottom:10px;}
+.product-price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.product-price{font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;font-weight:900;color:var(--blue);}
+.product-price-old{font-size:.8rem;color:var(--gray-400);text-decoration:line-through;}
+.add-to-cart{background:var(--blue);color:#fff;border:none;width:36px;height:36px;border-radius:7px;cursor:pointer;font-size:1.2rem;font-weight:700;transition:background .2s;display:flex;align-items:center;justify-content:center;}
+.add-to-cart:hover{background:var(--blue-hover);}
+
+/* ── PRODUCT DETAIL MODAL ── */
+.detail-overlay{display:none;position:fixed;inset:0;background:rgba(3,0,50,.6);z-index:250;align-items:center;justify-content:center;padding:1.5rem;}
+.detail-overlay.open{display:flex;}
+.detail-modal{background:#fff;border-radius:16px;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;animation:fadeUp .25s ease;display:grid;grid-template-columns:1fr 1fr;}
+@media(max-width:660px){.detail-modal{grid-template-columns:1fr;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.detail-gallery{background:var(--gray-50);border-radius:16px 0 0 16px;padding:1.5rem;display:flex;flex-direction:column;gap:.75rem;}
+@media(max-width:660px){.detail-gallery{border-radius:16px 16px 0 0;}}
+.gallery-main{width:100%;aspect-ratio:1;background:var(--gray-100);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;}
+.gallery-main img{width:100%;height:100%;object-fit:cover;}
+.gallery-main .gallery-emoji{font-size:7rem;}
+.gallery-thumbs{display:flex;gap:.5rem;flex-wrap:wrap;}
+.gallery-thumb{width:58px;height:58px;border-radius:7px;background:var(--gray-100);border:2px solid transparent;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.6rem;transition:border-color .15s;}
+.gallery-thumb:hover,.gallery-thumb.active{border-color:var(--blue);}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover;}
+
+.detail-info{padding:1.8rem;display:flex;flex-direction:column;gap:0;overflow-y:auto;}
+.detail-close{align-self:flex-end;background:var(--gray-100);border:none;color:var(--gray-600);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:background .2s;margin-bottom:.75rem;}
+.detail-close:hover{background:var(--gray-200);color:var(--text);}
+.detail-league{font-size:.72rem;color:var(--blue);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.detail-name{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;font-weight:900;color:var(--text);line-height:1.1;margin-bottom:.5rem;}
+.detail-rating{display:flex;align-items:center;gap:.4rem;margin-bottom:.75rem;}
+.stars{color:var(--accent);font-size:1rem;letter-spacing:1px;}
+.rating-count{font-size:.82rem;color:var(--gray-400);}
+.detail-price-block{margin-bottom:1rem;}
+.detail-price-old{font-size:.9rem;color:var(--gray-400);text-decoration:line-through;}
+.detail-price{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:900;color:var(--blue);line-height:1;}
+.detail-installment{font-size:.82rem;color:var(--gray-400);margin-top:2px;}
+.detail-section-label{font-size:.75rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--gray-600);margin-bottom:.5rem;}
+.size-grid{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem;}
+.size-opt{background:var(--gray-50);border:1.5px solid var(--border);color:var(--text2);min-width:44px;height:44px;padding:0 10px;border-radius:7px;cursor:pointer;font-weight:600;font-size:.88rem;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.size-opt:hover{border-color:var(--blue);color:var(--blue);}
+.size-opt.selected{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+/* personalization */
+.pers-toggle{display:flex;align-items:center;gap:.65rem;margin-bottom:.85rem;cursor:pointer;padding:.75rem;background:var(--blue-light);border-radius:8px;}
+.toggle-switch{width:40px;height:22px;background:var(--gray-200);border-radius:11px;position:relative;transition:background .2s;flex-shrink:0;}
+.toggle-switch.on{background:var(--blue);}
+.toggle-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.2);}
+.toggle-switch.on .toggle-knob{left:21px;}
+.toggle-label{font-size:.88rem;color:var(--blue);font-weight:600;}
+.toggle-sub{font-size:.75rem;color:var(--text2);}
+.pers-fields{margin-bottom:.85rem;display:none;}
+.pers-fields .pf-row{display:grid;grid-template-columns:2fr 1fr;gap:.5rem;}
+.detail-input{background:var(--gray-50);border:1.5px solid var(--border);color:var(--text);padding:10px 12px;border-radius:7px;font-size:.95rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;width:100%;outline:none;text-transform:uppercase;transition:border-color .2s;}
+.detail-input:focus{border-color:var(--blue);}
+.detail-price-summary{background:var(--gray-50);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;margin-bottom:1rem;}
+.dps-row{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text2);padding:3px 0;}
+.dps-total{display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;color:var(--blue);padding-top:.5rem;margin-top:.5rem;border-top:1px solid var(--border);}
+.btn-add-main{width:100%;background:var(--blue);color:#fff;border:none;padding:14px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-bottom:.5rem;}
+.btn-add-main:hover{background:var(--blue-hover);}
+.btn-add-plain2{width:100%;background:transparent;color:var(--gray-600);border:1.5px solid var(--border);padding:10px;border-radius:8px;font-family:'Barlow',sans-serif;font-size:.88rem;cursor:pointer;transition:all .2s;}
+.btn-add-plain2:hover{border-color:var(--blue);color:var(--blue);}
+
+/* reviews */
+.reviews-section{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);}
+.reviews-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.reviews-header h4{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);}
+.review-card{background:var(--gray-50);border-radius:8px;padding:.85rem 1rem;margin-bottom:.65rem;}
+.review-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem;}
+.review-avatar{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.review-name{font-weight:600;font-size:.88rem;color:var(--text);}
+.review-date{font-size:.75rem;color:var(--gray-400);margin-left:auto;}
+.review-stars{color:var(--accent);font-size:.85rem;}
+.review-text{font-size:.85rem;color:var(--text2);line-height:1.5;}
+.review-badge{font-size:.7rem;background:var(--blue-light);color:var(--blue);padding:2px 7px;border-radius:4px;font-weight:600;margin-left:.35rem;}
+.write-review{margin-top:.75rem;}
+.write-review textarea{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:.75rem;font-family:'Barlow',sans-serif;font-size:.88rem;color:var(--text);resize:none;outline:none;transition:border-color .2s;}
+.write-review textarea:focus{border-color:var(--blue);}
+.review-submit-row{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem;gap:.5rem;}
+.review-stars-input{display:flex;gap:3px;cursor:pointer;}
+.review-stars-input span{font-size:1.3rem;color:var(--gray-200);transition:color .1s;}
+.review-stars-input span.on{color:var(--accent);}
+.btn-review{background:var(--blue);color:#fff;border:none;padding:8px 18px;border-radius:7px;cursor:pointer;font-size:.82rem;font-weight:600;font-family:'Barlow',sans-serif;transition:background .2s;}
+.btn-review:hover{background:var(--blue-hover);}
+
+/* ── CART SIDEBAR ── */
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(3,0,50,.5);z-index:300;justify-content:flex-end;}
+.cart-overlay.open{display:flex;}
+.cart-panel{background:#fff;width:420px;max-width:95vw;height:100%;display:flex;flex-direction:column;border-left:1.5px solid var(--border);animation:slideIn .25s ease;}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.cart-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.cart-header h3{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;color:var(--blue);}
+.close-btn{background:transparent;border:none;color:var(--gray-400);cursor:pointer;font-size:1.3rem;width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.close-btn:hover{background:var(--gray-100);color:var(--text);}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 1.5rem;}
+.cart-item{display:flex;gap:.85rem;padding:.85rem 0;border-bottom:1px solid var(--border);}
+.cart-item-img{width:58px;height:58px;background:var(--gray-100);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;overflow:hidden;}
+.cart-item-img img{width:100%;height:100%;object-fit:cover;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-weight:600;font-size:.9rem;margin-bottom:3px;color:var(--text);}
+.cart-item-meta{font-size:.78rem;color:var(--gray-400);margin-bottom:7px;}
+.cart-item-controls{display:flex;align-items:center;gap:.4rem;}
+.qty-btn{background:var(--gray-100);border:1px solid var(--border);color:var(--text);width:27px;height:27px;border-radius:5px;cursor:pointer;font-size:.95rem;transition:all .15s;}
+.qty-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.qty-display{font-weight:700;min-width:22px;text-align:center;font-size:.9rem;}
+.cart-item-price{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;color:var(--blue);white-space:nowrap;}
+.remove-item{background:transparent;border:none;color:var(--gray-400);cursor:pointer;font-size:.9rem;transition:color .15s;}
+.remove-item:hover{color:var(--red);}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--gray-400);}
+.cart-empty-icon{font-size:2.8rem;margin-bottom:.75rem;}
+.cart-footer{padding:1.25rem 1.5rem;border-top:1px solid var(--border);}
+.cart-subtotal{display:flex;justify-content:space-between;font-size:.88rem;color:var(--gray-400);margin-bottom:6px;}
+.cart-total{display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;font-weight:900;color:var(--blue);margin-bottom:1rem;padding-top:.75rem;border-top:1px solid var(--border);}
+.btn-checkout{width:100%;background:var(--blue);color:#fff;border:none;padding:14px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s;}
+.btn-checkout:hover{background:var(--blue-hover);}
+
+/* ── CHECKOUT MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(3,0,50,.65);z-index:400;align-items:center;justify-content:center;padding:1.5rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;animation:fadeUp .2s ease;border:1px solid var(--border);}
+.modal-header{padding:1.25rem 1.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-header h3{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--blue);}
+.modal-body{padding:1.75rem;}
+.modal-step{display:none;}
+.modal-step.active{display:block;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-row.single{grid-template-columns:1fr;}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:.9rem;}
+.form-group label{font-size:.78rem;color:var(--gray-600);font-weight:700;letter-spacing:.3px;}
+.form-group input,.form-group select,.form-group textarea{background:var(--gray-50);border:1.5px solid var(--border);color:var(--text);padding:11px 13px;border-radius:8px;font-size:.92rem;font-family:'Barlow',sans-serif;outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus{border-color:var(--blue);}
+.form-group select option{background:#fff;}
+.form-section-title{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:.85rem;padding-bottom:.45rem;border-bottom:1px solid var(--border);}
+.order-summary{background:var(--gray-50);border-radius:8px;padding:.9rem 1.1rem;margin-bottom:1.25rem;border:1px solid var(--border);}
+.order-summary-item{display:flex;justify-content:space-between;font-size:.86rem;padding:5px 0;border-bottom:1px solid var(--border);align-items:center;gap:8px;}
+.order-summary-item:last-child{border-bottom:none;}
+.order-summary-item .item-name{color:var(--text2);}
+.order-summary-total{display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:900;color:var(--blue);margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);}
+.btn-next{width:100%;background:var(--blue);color:#fff;border:none;padding:14px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:.4rem;transition:background .2s;}
+.btn-next:hover{background:var(--blue-hover);}
+.btn-back{width:100%;background:transparent;color:var(--gray-600);border:1.5px solid var(--border);padding:11px;border-radius:8px;font-family:'Barlow',sans-serif;font-size:.88rem;cursor:pointer;margin-top:.4rem;transition:all .2s;}
+.btn-back:hover{border-color:var(--blue);color:var(--blue);}
+.success-screen{text-align:center;padding:2rem 1rem;}
+.success-icon{font-size:3.5rem;margin-bottom:.75rem;}
+.success-screen h4{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;color:var(--blue);margin-bottom:.4rem;}
+.success-screen p{color:var(--text2);margin-bottom:1rem;font-size:.92rem;}
+
+/* ── ADMIN ── */
+.admin-overlay{display:none;position:fixed;inset:0;background:rgba(3,0,50,.7);z-index:500;align-items:flex-start;justify-content:center;padding:2rem;overflow-y:auto;}
+.admin-overlay.open{display:flex;}
+.admin-panel{background:#fff;border:1px solid var(--border);border-radius:16px;width:100%;max-width:860px;animation:fadeUp .2s ease;}
+.admin-header{padding:1.25rem 1.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.admin-header h3{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--blue);}
+.admin-body{padding:1.75rem;}
+.admin-tabs{display:flex;gap:.4rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border);padding-bottom:.85rem;}
+.tab-btn{background:transparent;border:1.5px solid var(--border);color:var(--gray-600);padding:7px 16px;border-radius:7px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:.83rem;font-weight:600;transition:all .2s;}
+.tab-btn.active,.tab-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.product-list-admin{display:flex;flex-direction:column;gap:.6rem;}
+.product-admin-item{background:var(--gray-50);border:1px solid var(--border);border-radius:8px;padding:.85rem;display:flex;align-items:center;gap:.85rem;}
+.admin-thumb{width:50px;height:50px;border-radius:7px;object-fit:cover;background:var(--gray-100);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;overflow:hidden;}
+.admin-thumb img{width:100%;height:100%;object-fit:cover;}
+.admin-item-info{flex:1;min-width:0;}
+.admin-item-name{font-weight:700;font-size:.9rem;color:var(--text);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.admin-item-meta{font-size:.78rem;color:var(--gray-400);}
+.admin-item-actions{display:flex;gap:.4rem;}
+.btn-edit{background:var(--blue-light);color:var(--blue);border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:.78rem;font-weight:600;transition:all .2s;}
+.btn-edit:hover{background:var(--blue);color:#fff;}
+.btn-delete{background:#fff0f0;color:var(--red);border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:.78rem;font-weight:600;transition:all .2s;}
+.btn-delete:hover{background:var(--red);color:#fff;}
+.add-product-form{background:var(--gray-50);border:1px solid var(--border);border-radius:10px;padding:1.4rem;}
+.upload-area{border:2px dashed var(--border);border-radius:10px;padding:1.4rem;text-align:center;cursor:pointer;transition:all .2s;position:relative;background:#fff;}
+.upload-area:hover,.upload-area.drag{border-color:var(--blue);background:var(--blue-light);}
+.upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.upload-preview{width:100%;max-height:180px;object-fit:contain;border-radius:7px;margin-top:.6rem;display:none;}
+.upload-icon{font-size:2rem;margin-bottom:.4rem;}
+.upload-hint{font-size:.82rem;color:var(--gray-400);}
+.upload-hint strong{color:var(--blue);}
+.remove-photo-btn{background:var(--gray-100);border:none;color:var(--red);padding:4px 10px;border-radius:6px;cursor:pointer;font-size:.78rem;margin-top:.4rem;display:none;}
+.orders-list{display:flex;flex-direction:column;gap:.6rem;}
+.order-item{background:var(--gray-50);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;}
+.order-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;}
+.order-id{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;color:var(--blue);}
+.order-status{background:var(--blue);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:4px;}
+.order-details{font-size:.82rem;color:var(--text2);}
+
+/* ── UTILS ── */
+.notification{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;padding:11px 22px;border-radius:8px;font-weight:700;font-size:.88rem;z-index:600;animation:notifIn .3s ease;display:none;box-shadow:0 4px 20px rgba(3,0,102,.3);}
+@keyframes notifIn{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+footer{background:var(--blue);padding:2.5rem 5%;}
+.footer-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;}
+footer h4{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:.85rem;}
+footer p{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.7;}
+footer a{color:rgba(255,255,255,.55);text-decoration:none;display:block;margin-bottom:.4rem;font-size:.88rem;transition:color .2s;}
+footer a:hover{color:#fff;}
+.footer-bottom{max-width:1400px;margin:1.5rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:.8rem;color:rgba(255,255,255,.35);}
+@media(max-width:768px){nav{display:none;}.footer-inner{grid-template-columns:1fr;gap:1.5rem;}.form-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">PRO<span>FUT</span></a>
+    <nav>
+      <a href="#vitrine">Vitrine</a>
+      <a href="#" onclick="filterByLeague('Brasileirão');return false;">Brasileirão</a>
+      <a href="#" onclick="filterByLeague('Europeu');return false;">Europeu</a>
+      <a href="#" onclick="filterByLeague('Seleção');return false;">Seleções</a>
+    </nav>
+    <div class="header-actions">
+      <!-- admin: Ctrl+Shift+A -->
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Carrinho
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Veste o que<em>você ama.</em></h1>
+    <p>Camisas oficiais e retrô dos melhores times do Brasil e do mundo. Qualidade garantida, entrega rápida.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('vitrine').scrollIntoView({behavior:'smooth'})">Ver coleção</button>
+      <button class="btn-outline" onclick="filterByLeague('Promoção')">🔥 Promoções</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>500+</strong><span>Modelos disponíveis</span></div>
+      <div class="stat"><strong>48h</strong><span>Entrega expressa</span></div>
+      <div class="stat"><strong>4.9★</strong><span>Avaliação média</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-bar" id="vitrine">
+  <div class="filters-inner">
+    <span class="filter-label">Filtrar:</span>
+    <div class="filter-chips">
+      <button class="chip active" onclick="filterByLeague('Todos')">Todos</button>
+      <button class="chip" onclick="filterByLeague('Brasileirão')">Brasileirão</button>
+      <button class="chip" onclick="filterByLeague('Europeu')">Europeu</button>
+      <button class="chip" onclick="filterByLeague('Seleção')">Seleções</button>
+      <button class="chip" onclick="filterByLeague('Retrô')">Retrô</button>
+      <button class="chip" onclick="filterByLeague('Promoção')">🔥 Promoção</button>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" placeholder="Buscar time..." id="searchInput" oninput="searchProducts(this.value)">
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <div class="products-header">
+    <h2>Vitrine</h2>
+    <span class="products-count" id="productsCount"></span>
+  </div>
+  <div class="grid" id="productsGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="font-size:1.5rem;margin-bottom:.85rem;color:#fff;">PRO<span style="color:var(--accent)">FUT</span></div>
+      <p>A maior loja de camisas de time do Brasil. Qualidade, autenticidade e paixão pelo futebol em cada produto.</p>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <a href="#">Brasileirão</a><a href="#">Europeu</a><a href="#">Seleções</a><a href="#">Retrô</a><a href="#">Promoções</a>
+    </div>
+    <div>
+      <h4>Atendimento</h4>
+      <a href="#">WhatsApp</a><a href="#">E-mail</a><a href="#">Trocas e devoluções</a><a href="#">Guia de tamanhos</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Profut. Todos os direitos reservados.</div>
+</footer>
+
+<!-- ═══ PRODUCT DETAIL MODAL ═══ -->
+<div class="detail-overlay" id="detailOverlay" onclick="if(event.target.id==='detailOverlay')closeDetail()">
+  <div class="detail-modal">
+    <!-- LEFT: GALLERY -->
+    <div class="detail-gallery">
+      <div class="gallery-main" id="galleryMain"></div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+    <!-- RIGHT: INFO -->
+    <div class="detail-info">
+      <button class="detail-close" onclick="closeDetail()">✕</button>
+      <div class="detail-league" id="detailLeague"></div>
+      <div class="detail-name" id="detailName"></div>
+      <div class="detail-rating">
+        <span class="stars" id="detailStars">★★★★★</span>
+        <span class="rating-count" id="detailRatingCount"></span>
+      </div>
+      <div class="detail-price-block">
+        <div class="detail-price-old" id="detailPriceOld" style="display:none"></div>
+        <div class="detail-price" id="detailPrice"></div>
+        <div class="detail-installment" id="detailInstallment"></div>
+      </div>
+
+      <div class="detail-section-label">Tamanho</div>
+      <div class="size-grid" id="detailSizeGrid"></div>
+
+      <div class="pers-toggle" onclick="togglePers()">
+        <div class="toggle-switch" id="persSwitch"><div class="toggle-knob"></div></div>
+        <div>
+          <div class="toggle-label">✨ Personalizar camisa</div>
+          <div class="toggle-sub">Nome e número na camisa · + R$ 25,00</div>
+        </div>
+      </div>
+      <div class="pers-fields" id="persFields">
+        <div class="pf-row">
+          <div>
+            <div class="detail-section-label">Nome (máx. 12)</div>
+            <input class="detail-input" id="jerseyName" maxlength="12" placeholder="SEU NOME" oninput="updatePersPreview()">
+          </div>
+          <div>
+            <div class="detail-section-label">Número</div>
+            <input class="detail-input" id="jerseyNumber" maxlength="2" type="number" min="1" max="99" placeholder="10" oninput="updatePersPreview()">
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-price-summary">
+        <div class="dps-row"><span>Camisa</span><span id="dpsBase">R$ 0,00</span></div>
+        <div class="dps-row" id="dpsPers" style="display:none"><span style="color:var(--blue);font-weight:600">✨ Personalização</span><span style="color:var(--blue);font-weight:600">+ R$ 25,00</span></div>
+        <div class="dps-total"><span>Total</span><span id="dpsTotal">R$ 0,00</span></div>
+      </div>
+
+      <button class="btn-add-main" onclick="addDetailToCart()">🛒 ADICIONAR AO CARRINHO</button>
+      <button class="btn-add-plain2" onclick="addDetailPlain()">Adicionar sem personalização</button>
+
+      <!-- REVIEWS -->
+      <div class="reviews-section">
+        <div class="reviews-header">
+          <h4>Avaliações</h4>
+          <span class="rating-count" id="detailReviewCount"></span>
+        </div>
+        <div id="reviewsList"></div>
+        <div class="write-review">
+          <div class="detail-section-label" style="margin-bottom:.4rem">Deixe sua avaliação</div>
+          <div class="review-stars-input" id="reviewStarsInput">
+            <span onclick="setReviewStar(1)">★</span><span onclick="setReviewStar(2)">★</span>
+            <span onclick="setReviewStar(3)">★</span><span onclick="setReviewStar(4)">★</span>
+            <span onclick="setReviewStar(5)">★</span>
+          </div>
+          <textarea id="reviewText" rows="2" style="margin-top:.5rem" placeholder="Conte sua experiência com o produto..."></textarea>
+          <div class="review-submit-row">
+            <input style="flex:1;background:var(--gray-50);border:1.5px solid var(--border);border-radius:7px;padding:8px 12px;font-family:Barlow,sans-serif;font-size:.85rem;color:var(--text);outline:none;" id="reviewAuthor" placeholder="Seu nome">
+            <button class="btn-review" onclick="submitReview()">Publicar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="if(event.target.id==='cartOverlay')closeCart()">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h3>🛒 Carrinho</h3>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+      <div class="cart-subtotal"><span>Frete</span><span style="color:var(--blue);font-weight:600">Grátis acima de R$199</span></div>
+      <div class="cart-total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
+      <button class="btn-checkout" onclick="openCheckout()">FINALIZAR COMPRA →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="modal-overlay" id="checkoutOverlay" onclick="if(event.target.id==='checkoutOverlay')closeCheckout()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Finalizar Pedido</h3>
+      <button class="close-btn" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-step active" id="step1">
+        <div class="form-section-title">📋 Dados Pessoais</div>
+        <div class="form-row">
+          <div class="form-group"><label>Nome completo *</label><input type="text" id="fNome" placeholder="João Silva"></div>
+          <div class="form-group"><label>CPF *</label><input type="text" id="fCpf" placeholder="000.000.000-00" oninput="maskCPF(this)"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>E-mail *</label><input type="email" id="fEmail" placeholder="joao@email.com"></div>
+          <div class="form-group"><label>Telefone / WhatsApp *</label><input type="text" id="fTelefone" placeholder="(11) 99999-9999" oninput="maskPhone(this)"></div>
+        </div>
+        <div class="form-section-title" style="margin-top:1rem">📦 Entrega</div>
+        <div class="form-row">
+          <div class="form-group"><label>CEP *</label><input type="text" id="fCep" placeholder="00000-000" oninput="maskCEP(this)"></div>
+          <div class="form-group"><label>Estado</label>
+            <select id="fEstado"><option>AC</option><option>AL</option><option>AM</option><option>AP</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option selected>SP</option><option>SE</option><option>TO</option></select>
+          </div>
+        </div>
+        <div class="form-row single"><div class="form-group"><label>Endereço completo *</label><input type="text" id="fEndereco" placeholder="Rua, número, bairro, cidade"></div></div>
+        <button class="btn-next" onclick="goToStep2()">CONTINUAR → PAGAMENTO</button>
+      </div>
+
+      <div class="modal-step" id="step2">
+        <div class="form-section-title">💳 Pagamento</div>
+        <div class="form-row single"><div class="form-group"><label>Método</label>
+          <select id="fPagamento" onchange="toggleCard(this.value)">
+            <option value="pix">PIX (5% de desconto)</option>
+            <option value="cartao">Cartão de Crédito</option>
+            <option value="boleto">Boleto Bancário</option>
+          </select>
+        </div></div>
+        <div id="cardFields" style="display:none">
+          <div class="form-row single"><div class="form-group"><label>Número do cartão</label><input type="text" id="fCartao" placeholder="0000 0000 0000 0000" oninput="maskCard(this)"></div></div>
+          <div class="form-row">
+            <div class="form-group"><label>Validade</label><input type="text" id="fValidade" placeholder="MM/AA" oninput="maskDate(this)"></div>
+            <div class="form-group"><label>CVV</label><input type="text" id="fCvv" placeholder="123" maxlength="4"></div>
+          </div>
+          <div class="form-row single"><div class="form-group"><label>Parcelas</label>
+            <select id="fParcelas"><option>1x sem juros</option><option>2x sem juros</option><option>3x sem juros</option><option>6x sem juros</option><option>12x com juros</option></select>
+          </div></div>
+        </div>
+        <div class="form-section-title" style="margin-top:1rem">🛍 Resumo</div>
+        <div class="order-summary" id="orderSummary"></div>
+        <button class="btn-next" onclick="submitOrder()">✅ CONFIRMAR PEDIDO</button>
+        <button class="btn-back" onclick="goToStep1()">← Voltar</button>
+      </div>
+
+      <div class="modal-step" id="step3">
+        <div class="success-screen">
+          <div class="success-icon">🎉</div>
+          <h4>Pedido Confirmado!</h4>
+          <p>Recebemos seu pedido e em breve você receberá um e-mail com os detalhes e prazo de entrega.</p>
+          <p style="color:var(--blue);font-weight:700;font-size:1.05rem" id="orderIdDisplay"></p>
+          <button class="btn-next" style="margin-top:1rem" onclick="finishOrder()">CONTINUAR COMPRANDO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="modal-overlay" id="adminLoginOverlay" onclick="if(event.target.id==='adminLoginOverlay')this.classList.remove('open')">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-header"><h3>🔒 Acesso Admin</h3><button class="close-btn" onclick="document.getElementById('adminLoginOverlay').classList.remove('open')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Senha</label><input type="password" id="adminPassInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkAdminPass()"></div>
+      <p id="adminPassError" style="display:none;color:var(--red);font-size:.82rem;margin-bottom:.75rem">❌ Senha incorreta.</p>
+      <button class="btn-next" onclick="checkAdminPass()">ENTRAR →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay" onclick="if(event.target.id==='adminOverlay')closeAdmin()">
+  <div class="admin-panel">
+    <div class="admin-header"><h3>⚙ Painel Admin – Profut</h3><button class="close-btn" onclick="closeAdmin()">✕</button></div>
+    <div class="admin-body">
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('tabProdutos',this)">📦 Produtos</button>
+        <button class="tab-btn" onclick="switchTab('tabAdicionar',this)">➕ Adicionar</button>
+        <button class="tab-btn" onclick="switchTab('tabPedidos',this)">📋 Pedidos</button>
+      </div>
+      <div class="tab-content active" id="tabProdutos"><div class="product-list-admin" id="adminProductList"></div></div>
+      <div class="tab-content" id="tabAdicionar">
+        <div class="add-product-form">
+          <div class="form-section-title" id="formTitle">Novo Produto</div>
+          <div class="form-row">
+            <div class="form-group"><label>Nome *</label><input type="text" id="aNome" placeholder="Ex: Flamengo 2024"></div>
+            <div class="form-group"><label>Categoria *</label>
+              <select id="aLeague"><option>Brasileirão</option><option>Europeu</option><option>Seleção</option><option>Retrô</option><option>Promoção</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Preço (R$) *</label><input type="number" id="aPreco" placeholder="199.90" step="0.01" min="0"></div>
+            <div class="form-group"><label>Preço original (opcional)</label><input type="number" id="aPrecoOld" placeholder="249.90" step="0.01" min="0"></div>
+          </div>
+          <div class="form-row single"><div class="form-group"><label>Tamanhos</label><input type="text" id="aTamanhos" value="P, M, G, GG" placeholder="P, M, G, GG, XG"></div></div>
+          <div class="form-group">
+            <label>📸 Foto da Camisa (foto principal)</label>
+            <div class="upload-area" id="uploadArea" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
+              <input type="file" id="aFoto" accept="image/*" onchange="previewPhoto(this)">
+              <div class="upload-icon">📷</div>
+              <div class="upload-hint"><strong>Clique ou arraste</strong> a foto aqui</div>
+              <div class="upload-hint">JPG, PNG, WEBP — máx. 5MB</div>
+              <img id="uploadPreview" class="upload-preview" src="" alt="preview">
+            </div>
+            <button class="remove-photo-btn" id="removePhotoBtn" onclick="removePhoto()">✕ Remover foto</button>
+          </div>
+          <div class="form-group">
+            <label>📸 Fotos adicionais (até 3, separadas — para galeria no detalhe)</label>
+            <div class="upload-area" id="uploadArea2" ondragover="dragOver2(event)" ondragleave="dragLeave2(event)" ondrop="dropFile2(event)">
+              <input type="file" id="aFoto2" accept="image/*" multiple onchange="previewPhotos2(this)">
+              <div class="upload-icon">🖼</div>
+              <div class="upload-hint"><strong>Clique ou arraste</strong> fotos extras aqui</div>
+              <img id="uploadPreview2a" class="upload-preview" src="" alt="" style="max-height:80px;display:inline-block;margin:4px;">
+              <img id="uploadPreview2b" class="upload-preview" src="" alt="" style="max-height:80px;display:inline-block;margin:4px;">
+              <img id="uploadPreview2c" class="upload-preview" src="" alt="" style="max-height:80px;display:inline-block;margin:4px;">
+            </div>
+          </div>
+          <div class="form-group"><label>Emoji (fallback sem foto)</label><input type="text" id="aEmoji" value="⚽" style="max-width:100px"></div>
+          <input type="hidden" id="editId" value="">
+          <button class="btn-next" onclick="saveProduct()" style="margin-top:.25rem">SALVAR PRODUTO</button>
+          <button class="btn-back" onclick="cancelEdit()" id="cancelEditBtn" style="display:none">Cancelar edição</button>
+        </div>
+      </div>
+      <div class="tab-content" id="tabPedidos"><div class="orders-list" id="adminOrdersList"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="notification" id="notification"></div>
+
+<script>
+// ── STATE ─────────────────────────────────────────────
+let products = JSON.parse(localStorage.getItem('profut_products') || 'null') || [
+  {id:1,name:'Flamengo 2024 – Titular',league:'Brasileirão',price:219.90,priceOld:259.90,emoji:'🔴',photo:null,photos:[],sizes:'P, M, G, GG',badge:'new',reviews:[{author:'Carlos M.',stars:5,text:'Qualidade incrível, chegou rápido!',date:'12/05/2025'},{author:'Ana P.',stars:4,text:'Muito boa, tecido leve e bonito.',date:'03/06/2025'}]},
+  {id:2,name:'Corinthians 2024 – Titular',league:'Brasileirão',price:199.90,priceOld:null,emoji:'⚫',photo:null,photos:[],sizes:'P, M, G, GG',badge:null,reviews:[{author:'Roberto S.',stars:5,text:'Perfeita! Exatamente como na foto.',date:'20/04/2025'}]},
+  {id:3,name:'Palmeiras 2024 – Titular',league:'Brasileirão',price:209.90,priceOld:null,emoji:'🟢',photo:null,photos:[],sizes:'P, M, G, GG',badge:null,reviews:[]},
+  {id:4,name:'São Paulo FC 2024',league:'Brasileirão',price:199.90,priceOld:239.90,emoji:'🟤',photo:null,photos:[],sizes:'P, M, G, GG',badge:'promo',reviews:[{author:'Fernanda L.',stars:5,text:'Amei! Personalização saiu linda.',date:'01/06/2025'}]},
+  {id:5,name:'Real Madrid 2024 – Titular',league:'Europeu',price:299.90,priceOld:null,emoji:'⭐',photo:null,photos:[],sizes:'P, M, G, GG',badge:'new',reviews:[{author:'João V.',stars:5,text:'Melhor camisa que já comprei!',date:'15/05/2025'}]},
+  {id:6,name:'Barcelona 2024 – Titular',league:'Europeu',price:289.90,priceOld:null,emoji:'🔵',photo:null,photos:[],sizes:'P, M, G, GG',badge:null,reviews:[]},
+  {id:7,name:'Manchester City 2024',league:'Europeu',price:279.90,priceOld:319.90,emoji:'🔵',photo:null,photos:[],sizes:'P, M, G, GG',badge:'promo',reviews:[]},
+  {id:8,name:'Brasil – Seleção Titular',league:'Seleção',price:249.90,priceOld:null,emoji:'🇧🇷',photo:null,photos:[],sizes:'P, M, G, GG',badge:null,reviews:[{author:'Marcos A.',stars:5,text:'Orgulho de vestir!',date:'02/06/2025'}]},
+  {id:9,name:'Argentina – Seleção 2024',league:'Seleção',price:259.90,priceOld:null,emoji:'🟡',photo:null,photos:[],sizes:'P, M, G, GG',badge:null,reviews:[]},
+  {id:10,name:'Flamengo Retrô 1987',league:'Retrô',price:179.90,priceOld:229.90,emoji:'🏆',photo:null,photos:[],sizes:'P, M, G, GG',badge:'promo',reviews:[{author:'Tiago R.',stars:4,text:'Linda peça, muito nostálgica.',date:'10/05/2025'}]},
+  {id:11,name:'Santos FC Retrô Pelé',league:'Retrô',price:189.90,priceOld:null,emoji:'⚽',photo:null,photos:[],sizes:'P, M, G, GG',badge:null,reviews:[]},
+  {id:12,name:'PSG 2024 – Titular',league:'Europeu',price:289.90,priceOld:null,emoji:'🔵',photo:null,photos:[],sizes:'P, M, G, GG',badge:null,reviews:[]},
+];
+
+let cart = JSON.parse(localStorage.getItem('profut_cart') || '[]');
+let orders = JSON.parse(localStorage.getItem('profut_orders') || '[]');
+let currentFilter = 'Todos', currentSearch = '';
+let nextId = products.reduce((m,p)=>Math.max(m,p.id),0)+1;
+let pendingPhoto = null, pendingPhotos2 = [];
+
+function save() {
+  localStorage.setItem('profut_products', JSON.stringify(products));
+  localStorage.setItem('profut_cart', JSON.stringify(cart));
+  localStorage.setItem('profut_orders', JSON.stringify(orders));
+}
+
+// ── UPLOAD ────────────────────────────────────────────
+function previewPhoto(input) {
+  const file = input.files[0]; if(!file) return;
+  if(file.size>5*1024*1024){showNotif('⚠️ Máximo 5MB!');return;}
+  const r=new FileReader();
+  r.onload=e=>{pendingPhoto=e.target.result;showPreview(pendingPhoto);};
+  r.readAsDataURL(file);
+}
+function showPreview(src) {
+  const img=document.getElementById('uploadPreview');
+  img.src=src;img.style.display='block';
+  document.getElementById('removePhotoBtn').style.display='inline-block';
+  document.querySelector('.upload-icon').style.display='none';
+  document.querySelectorAll('.upload-hint').forEach(e=>e.style.display='none');
+}
+function removePhoto() {
+  pendingPhoto=null;
+  document.getElementById('aFoto').value='';
+  document.getElementById('uploadPreview').style.display='none';
+  document.getElementById('removePhotoBtn').style.display='none';
+  document.querySelector('.upload-icon').style.display='block';
+  document.querySelectorAll('.upload-hint').forEach(e=>e.style.display='block');
+}
+function previewPhotos2(input) {
+  pendingPhotos2=[];
+  const files=Array.from(input.files).slice(0,3);
+  ['2a','2b','2c'].forEach(id=>{document.getElementById('uploadPreview'+id).style.display='none';});
+  files.forEach((file,i)=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      pendingPhotos2[i]=e.target.result;
+      const img=document.getElementById('uploadPreview2'+'abc'[i]);
+      img.src=e.target.result;img.style.display='inline-block';
+    };
+    r.readAsDataURL(file);
+  });
+}
+function dragOver(e){e.preventDefault();document.getElementById('uploadArea').classList.add('drag');}
+function dragLeave(e){document.getElementById('uploadArea').classList.remove('drag');}
+function dropFile(e){e.preventDefault();dragLeave(e);const f=e.dataTransfer.files[0];if(!f||!f.type.startsWith('image/')){return;}previewPhoto({files:[f]});}
+function dragOver2(e){e.preventDefault();document.getElementById('uploadArea2').classList.add('drag');}
+function dragLeave2(e){document.getElementById('uploadArea2').classList.remove('drag');}
+function dropFile2(e){e.preventDefault();dragLeave2(e);previewPhotos2({files:e.dataTransfer.files});}
+
+// ── PRODUCTS ──────────────────────────────────────────
+function getFiltered() {
+  return products.filter(p=>{
+    const ml=currentFilter==='Todos'||p.league===currentFilter;
+    const ms=!currentSearch||p.name.toLowerCase().includes(currentSearch.toLowerCase())||p.league.toLowerCase().includes(currentSearch.toLowerCase());
+    return ml&&ms;
+  });
+}
+function avgRating(p) {
+  if(!p.reviews||!p.reviews.length) return 0;
+  return p.reviews.reduce((s,r)=>s+r.stars,0)/p.reviews.length;
+}
+function starsHtml(n) {
+  const full=Math.round(n);
+  return '★'.repeat(full)+'☆'.repeat(5-full);
+}
+function renderProducts() {
+  const list=getFiltered();
+  const grid=document.getElementById('productsGrid');
+  document.getElementById('productsCount').textContent=list.length+' produto'+(list.length!==1?'s':'');
+  if(!list.length){grid.innerHTML='<p style="color:var(--gray-400);padding:2rem;grid-column:1/-1">Nenhum produto encontrado.</p>';return;}
+  grid.innerHTML=list.map(p=>{
+    const avg=avgRating(p);
+    const rc=p.reviews?p.reviews.length:0;
+    return `<div class="product-card" onclick="openDetail(${p.id})">
+      <div class="product-img">
+        ${p.photo?`<img src="${p.photo}" alt="${p.name}">`:`<span class="jersey-emoji">${p.emoji}</span>`}
+        ${p.badge==='new'?'<span class="badge-new">Novo</span>':''}
+        ${p.badge==='promo'?'<span class="badge-promo">Promoção</span>':''}
+        <span class="badge-custom">✨ Personalizar</span>
+      </div>
+      <div class="product-info">
+        <div class="product-league">${p.league}</div>
+        <div class="product-name">${p.name}</div>
+        ${avg>0?`<div style="font-size:.75rem;color:#f0b800;margin-bottom:4px">${starsHtml(avg)} <span style="color:var(--gray-400)">(${rc})</span></div>`:''}
+        <div class="product-meta">Tamanhos: ${p.sizes}</div>
+        <div class="product-price-row">
+          <div>
+            ${p.priceOld?`<div class="product-price-old">R$ ${p.priceOld.toFixed(2).replace('.',',')}</div>`:''}
+            <div class="product-price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+          </div>
+          <button class="add-to-cart" onclick="event.stopPropagation();openDetail(${p.id})" title="Ver produto">+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filterByLeague(l) {
+  currentFilter=l;
+  document.querySelectorAll('.chip').forEach(c=>{
+    const t=c.textContent.trim().replace('🔥 ','');
+    c.classList.toggle('active',t===l||(l==='Todos'&&t==='Todos'));
+  });
+  renderProducts();
+  document.getElementById('vitrine').scrollIntoView({behavior:'smooth'});
+}
+function searchProducts(v){currentSearch=v;renderProducts();}
+
+// ── DETAIL MODAL ──────────────────────────────────────
+let detailProductId=null, detailSelectedSize=null, detailPersEnabled=false, detailReviewStars=5;
+const PERS_PRICE=25;
+
+function openDetail(id) {
+  const p=products.find(x=>x.id===id); if(!p) return;
+  detailProductId=id; detailSelectedSize=null; detailPersEnabled=false; detailReviewStars=5;
+
+  // reset pers
+  document.getElementById('jerseyName').value='';
+  document.getElementById('jerseyNumber').value='';
+  document.getElementById('persFields').style.display='none';
+  document.getElementById('persSwitch').classList.remove('on');
+  document.getElementById('dpsPers').style.display='none';
+
+  // fill header
+  document.getElementById('detailLeague').textContent=p.league;
+  document.getElementById('detailName').textContent=p.name;
+  const avg=avgRating(p);
+  document.getElementById('detailStars').textContent=avg>0?starsHtml(avg):'☆☆☆☆☆';
+  document.getElementById('detailRatingCount').textContent=p.reviews&&p.reviews.length?`(${p.reviews.length} avaliação${p.reviews.length>1?'ões':''})` :'Sem avaliações ainda';
+  document.getElementById('detailReviewCount').textContent=p.reviews&&p.reviews.length?`${p.reviews.length} avaliação${p.reviews.length>1?'ões':''}`:' ';
+
+  // price
+  if(p.priceOld){document.getElementById('detailPriceOld').textContent='R$ '+p.priceOld.toFixed(2).replace('.',',');document.getElementById('detailPriceOld').style.display='block';}
+  else document.getElementById('detailPriceOld').style.display='none';
+  document.getElementById('detailPrice').textContent='R$ '+p.price.toFixed(2).replace('.',',');
+  const inst=(p.price/6).toFixed(2).replace('.',',');
+  document.getElementById('detailInstallment').textContent=`ou 6x de R$ ${inst} sem juros`;
+  document.getElementById('dpsBase').textContent='R$ '+p.price.toFixed(2).replace('.',',');
+  document.getElementById('dpsTotal').textContent='R$ '+p.price.toFixed(2).replace('.',',');
+
+  // gallery
+  const allPhotos=[p.photo,...(p.photos||[])].filter(Boolean);
+  const main=document.getElementById('galleryMain');
+  const thumbs=document.getElementById('galleryThumbs');
+  if(allPhotos.length>0) {
+    main.innerHTML=`<img src="${allPhotos[0]}" alt="${p.name}" id="galleryMainImg">`;
+    thumbs.innerHTML=allPhotos.map((ph,i)=>`<div class="gallery-thumb${i===0?' active':''}" onclick="switchGalleryImg(this,'${ph}')" data-src="${ph}"><img src="${ph}" alt="foto ${i+1}"></div>`).join('');
+    if(allPhotos.length===1) thumbs.innerHTML='';
+  } else {
+    main.innerHTML=`<span class="gallery-emoji">${p.emoji}</span>`;
+    thumbs.innerHTML='';
+  }
+
+  // sizes
+  const sizes=p.sizes.split(',').map(s=>s.trim()).filter(Boolean);
+  document.getElementById('detailSizeGrid').innerHTML=sizes.map(s=>`<button class="size-opt" onclick="selectDetailSize(this,'${s}')">${s}</button>`).join('');
+
+  // reviews
+  renderReviews(p);
+  resetReviewStars();
+  document.getElementById('reviewText').value='';
+  document.getElementById('reviewAuthor').value='';
+
+  document.getElementById('detailOverlay').classList.add('open');
+}
+function closeDetail(){document.getElementById('detailOverlay').classList.remove('open');}
+
+function switchGalleryImg(thumb,src) {
+  document.getElementById('galleryMainImg').src=src;
+  document.querySelectorAll('.gallery-thumb').forEach(t=>t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+function selectDetailSize(btn,s) {
+  detailSelectedSize=s;
+  document.querySelectorAll('#detailSizeGrid .size-opt').forEach(b=>b.classList.toggle('selected',b===btn));
+}
+
+function togglePers() {
+  detailPersEnabled=!detailPersEnabled;
+  document.getElementById('persSwitch').classList.toggle('on',detailPersEnabled);
+  document.getElementById('persFields').style.display=detailPersEnabled?'block':'none';
+  document.getElementById('dpsPers').style.display=detailPersEnabled?'flex':'none';
+  if(!detailPersEnabled){document.getElementById('jerseyName').value='';document.getElementById('jerseyNumber').value='';}
+  updateDetailTotal();
+}
+function updatePersPreview(){updateDetailTotal();}
+function updateDetailTotal() {
+  const p=products.find(x=>x.id===detailProductId); if(!p) return;
+  const total=p.price+(detailPersEnabled?PERS_PRICE:0);
+  document.getElementById('dpsTotal').textContent='R$ '+total.toFixed(2).replace('.',',');
+}
+
+function _buildDetailItem(withPers) {
+  const p=products.find(x=>x.id===detailProductId); if(!p) return;
+  if(withPers&&detailPersEnabled){
+    const nm=document.getElementById('jerseyName').value.trim();
+    const nb=document.getElementById('jerseyNumber').value.trim();
+    if(!nm&&!nb){showNotif('⚠️ Preencha nome ou número!');return;}
+  }
+  const name=document.getElementById('jerseyName').value.toUpperCase().trim();
+  const num=document.getElementById('jerseyNumber').value.trim();
+  const size=detailSelectedSize||p.sizes.split(',')[0].trim();
+  const pers=withPers&&detailPersEnabled&&(name||num)?{name,number:num}:null;
+  const price=p.price+(pers?PERS_PRICE:0);
+  const cartKey=p.id+'-'+size+'-'+(pers?name+num:'plain');
+  const ex=cart.find(i=>i.cartKey===cartKey);
+  if(ex){ex.qty++;}
+  else{cart.push({id:p.id,cartKey,name:p.name,price,basePrice:p.price,emoji:p.emoji,photo:p.photo||null,qty:1,size,personalization:pers});}
+  save();updateCartCount();closeDetail();
+  showNotif('✅ '+p.name+(pers?' (personalizada)':'')+' adicionada!');
+}
+function addDetailToCart(){_buildDetailItem(true);}
+function addDetailPlain(){detailPersEnabled=false;_buildDetailItem(false);}
+
+// ── REVIEWS ───────────────────────────────────────────
+function renderReviews(p) {
+  const el=document.getElementById('reviewsList');
+  if(!p.reviews||!p.reviews.length){el.innerHTML='<p style="color:var(--gray-400);font-size:.85rem;margin-bottom:.75rem">Seja o primeiro a avaliar!</p>';return;}
+  el.innerHTML=p.reviews.map(r=>`
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-avatar">${r.author.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div>
+        <div>
+          <div class="review-name">${r.author}<span class="review-badge">✅ Compra verificada</span></div>
+          <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+        </div>
+        <div class="review-date">${r.date}</div>
+      </div>
+      <div class="review-text">${r.text}</div>
+    </div>`).join('');
+}
+
+function setReviewStar(n) {
+  detailReviewStars=n;
+  document.querySelectorAll('#reviewStarsInput span').forEach((s,i)=>s.classList.toggle('on',i<n));
+}
+function resetReviewStars() {
+  detailReviewStars=5;
+  document.querySelectorAll('#reviewStarsInput span').forEach(s=>s.classList.add('on'));
+}
+function submitReview() {
+  const text=document.getElementById('reviewText').value.trim();
+  const author=document.getElementById('reviewAuthor').value.trim()||'Cliente';
+  if(!text){showNotif('⚠️ Escreva sua avaliação!');return;}
+  const p=products.find(x=>x.id===detailProductId); if(!p) return;
+  if(!p.reviews) p.reviews=[];
+  const now=new Date();
+  p.reviews.unshift({author,stars:detailReviewStars,text,date:now.toLocaleDateString('pt-BR')});
+  save();
+  renderReviews(p);
+  // update stars in header
+  const avg=avgRating(p);
+  document.getElementById('detailStars').textContent=starsHtml(avg);
+  document.getElementById('detailRatingCount').textContent=`(${p.reviews.length} avaliação${p.reviews.length>1?'ões':''})`;
+  document.getElementById('reviewText').value='';
+  document.getElementById('reviewAuthor').value='';
+  resetReviewStars();
+  renderProducts();
+  showNotif('⭐ Avaliação publicada!');
+}
+
+// ── CART ──────────────────────────────────────────────
+function updateCartCount(){document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0);}
+function getCartTotal(){return cart.reduce((s,i)=>s+i.price*i.qty,0);}
+function removeFromCart(key){cart=cart.filter(i=>i.cartKey!==key);save();updateCartCount();renderCart();}
+function changeQty(key,d){const i=cart.find(x=>x.cartKey===key);if(!i)return;i.qty+=d;if(i.qty<=0){removeFromCart(key);return;}save();renderCart();}
+function renderCart() {
+  const el=document.getElementById('cartItems'),footer=document.getElementById('cartFooter');
+  if(!cart.length){el.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Seu carrinho está vazio.</p></div>';footer.style.display='none';return;}
+  footer.style.display='block';
+  el.innerHTML=cart.map(i=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${i.photo?`<img src="${i.photo}" alt="${i.name}">`:i.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-meta">Tam: ${i.size}${i.personalization?` · <span style="color:var(--blue);font-weight:600">✨ ${i.personalization.name||''}${i.personalization.name&&i.personalization.number?' #':''}${i.personalization.number||''}</span>`:''}</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty('${i.cartKey}',-1)">−</button>
+          <span class="qty-display">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${i.cartKey}',1)">+</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <button class="remove-item" onclick="removeFromCart('${i.cartKey}')">✕</button>
+        <div class="cart-item-price">R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}</div>
+      </div>
+    </div>`).join('');
+  const t=getCartTotal();
+  document.getElementById('cartSubtotal').textContent='R$ '+t.toFixed(2).replace('.',',');
+  document.getElementById('cartTotal').textContent='R$ '+t.toFixed(2).replace('.',',');
+}
+function openCart(){renderCart();document.getElementById('cartOverlay').classList.add('open');}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');}
+
+// ── CHECKOUT ──────────────────────────────────────────
+function openCheckout(){closeCart();showStep(1);document.getElementById('checkoutOverlay').classList.add('open');}
+function closeCheckout(){document.getElementById('checkoutOverlay').classList.remove('open');}
+function goToStep2(){
+  if(!document.getElementById('fNome').value.trim()||!document.getElementById('fEmail').value.trim()||!document.getElementById('fTelefone').value.trim()||!document.getElementById('fEndereco').value.trim()){showNotif('⚠️ Preencha todos os campos!');return;}
+  buildOrderSummary();showStep(2);
+}
+function goToStep1(){showStep(1);}
+function showStep(n){[1,2,3].forEach(i=>document.getElementById('step'+i).classList.remove('active'));document.getElementById('step'+n).classList.add('active');}
+function buildOrderSummary() {
+  const el=document.getElementById('orderSummary');
+  const pag=document.getElementById('fPagamento').value, disc=pag==='pix'?0.05:0;
+  const sub=getCartTotal(), total=sub*(1-disc);
+  el.innerHTML=cart.map(i=>`<div class="order-summary-item"><span class="item-name">${i.emoji} ${i.name} ×${i.qty}${i.personalization?` <span style="color:var(--blue);font-size:.78rem">✨</span>`:''} <span style="color:var(--gray-400);font-size:.78rem">·${i.size}</span></span><span>R$ ${(i.price*i.qty).toFixed(2).replace('.',',')}</span></div>`).join('')+
+  (disc?`<div class="order-summary-item"><span style="color:var(--blue);font-weight:600">Desconto PIX 5%</span><span style="color:var(--blue);font-weight:600">− R$ ${(sub*disc).toFixed(2).replace('.',',')}</span></div>`:'')+
+  `<div class="order-summary-total"><span>Total</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div>`;
+}
+function toggleCard(v){document.getElementById('cardFields').style.display=v==='cartao'?'block':'none';buildOrderSummary();}
+function submitOrder() {
+  const orderId='PF'+Date.now().toString().slice(-6);
+  const pag=document.getElementById('fPagamento').value, disc=pag==='pix'?0.05:0;
+  const order={id:orderId,date:new Date().toLocaleString('pt-BR'),
+    customer:{nome:document.getElementById('fNome').value,email:document.getElementById('fEmail').value,telefone:document.getElementById('fTelefone').value,cpf:document.getElementById('fCpf').value,endereco:document.getElementById('fEndereco').value,cep:document.getElementById('fCep').value,estado:document.getElementById('fEstado').value},
+    pagamento:pag,parcelas:pag==='cartao'?document.getElementById('fParcelas').value:null,
+    items:cart.map(i=>({name:i.name,qty:i.qty,price:i.price,size:i.size,personalization:i.personalization})),
+    total:(getCartTotal()*(1-disc)).toFixed(2),status:'Novo'};
+  orders.unshift(order);cart=[];save();updateCartCount();
+  document.getElementById('orderIdDisplay').textContent='Pedido #'+orderId;
+  showStep(3);
+  console.log('📦 NOVO PEDIDO:',JSON.stringify(order,null,2));
+}
+function finishOrder(){closeCheckout();renderProducts();}
+
+// ── MASKS ─────────────────────────────────────────────
+function maskCPF(i){let v=i.value.replace(/\D/g,'').slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');i.value=v;}
+function maskPhone(i){let v=i.value.replace(/\D/g,'').slice(0,11);v=v.replace(/(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2');i.value=v;}
+function maskCEP(i){let v=i.value.replace(/\D/g,'').slice(0,8);v=v.replace(/(\d{5})(\d)/,'$1-$2');i.value=v;}
+function maskCard(i){let v=i.value.replace(/\D/g,'').slice(0,16);v=v.match(/.{1,4}/g)?.join(' ')||v;i.value=v;}
+function maskDate(i){let v=i.value.replace(/\D/g,'').slice(0,4);v=v.replace(/(\d{2})(\d)/,'$1/$2');i.value=v;}
+
+// ── ADMIN ─────────────────────────────────────────────
+const ADMIN_PASS='profut2025';
+let adminAuthed=false;
+function openAdmin(){if(adminAuthed){_showAdmin();return;}document.getElementById('adminLoginOverlay').classList.add('open');setTimeout(()=>document.getElementById('adminPassInput').focus(),100);}
+function checkAdminPass(){
+  const v=document.getElementById('adminPassInput').value;
+  if(v===ADMIN_PASS){adminAuthed=true;document.getElementById('adminLoginOverlay').classList.remove('open');document.getElementById('adminPassInput').value='';document.getElementById('adminPassError').style.display='none';_showAdmin();}
+  else{document.getElementById('adminPassError').style.display='block';document.getElementById('adminPassInput').select();}
+}
+function _showAdmin(){renderAdminProducts();renderAdminOrders();document.getElementById('adminOverlay').classList.add('open');}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');adminAuthed=false;}
+
+function renderAdminProducts() {
+  const el=document.getElementById('adminProductList');
+  if(!products.length){el.innerHTML='<p style="color:var(--gray-400)">Nenhum produto.</p>';return;}
+  el.innerHTML=products.map(p=>`
+    <div class="product-admin-item">
+      <div class="admin-thumb">${p.photo?`<img src="${p.photo}" alt="${p.name}">`:`<span>${p.emoji}</span>`}</div>
+      <div class="admin-item-info">
+        <div class="admin-item-name">${p.name}</div>
+        <div class="admin-item-meta">${p.league} · R$ ${p.price.toFixed(2).replace('.',',')} · ${p.sizes} ${p.photo?'· <strong style="color:var(--blue)">📸</strong>':''} · ⭐ ${p.reviews&&p.reviews.length?`${p.reviews.length} avaliação${p.reviews.length>1?'ões':''}` :'sem avaliações'}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn-edit" onclick="editProduct(${p.id})">✏ Editar</button>
+        <button class="btn-delete" onclick="deleteProduct(${p.id})">🗑</button>
+      </div>
+    </div>`).join('');
+}
+function renderAdminOrders() {
+  const el=document.getElementById('adminOrdersList');
+  if(!orders.length){el.innerHTML='<p style="color:var(--gray-400)">Nenhum pedido ainda.</p>';return;}
+  el.innerHTML=orders.map(o=>`
+    <div class="order-item">
+      <div class="order-header"><span class="order-id">#${o.id}</span><span class="order-status">${o.status}</span></div>
+      <div class="order-details">
+        <strong style="color:var(--text)">${o.customer.nome}</strong> · ${o.customer.email} · ${o.customer.telefone}<br>
+        ${o.date} · ${o.pagamento.toUpperCase()} · <strong style="color:var(--blue)">R$ ${o.total}</strong><br>
+        <span>${o.items.map(i=>i.name+' ×'+i.qty+(i.personalization?` ✨${i.personalization.name?` ${i.personalization.name}`:''}`:'') ).join(', ')}</span>
+      </div>
+    </div>`).join('');
+}
+function switchTab(id,btn) {
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');btn.classList.add('active');
+  if(id==='tabProdutos')renderAdminProducts();
+  if(id==='tabPedidos')renderAdminOrders();
+}
+function saveProduct() {
+  const nome=document.getElementById('aNome').value.trim(), price=parseFloat(document.getElementById('aPreco').value);
+  if(!nome||isNaN(price)){showNotif('⚠️ Nome e preço obrigatórios!');return;}
+  const editId=document.getElementById('editId').value;
+  const data={name:nome,league:document.getElementById('aLeague').value,price,priceOld:parseFloat(document.getElementById('aPrecoOld').value)||null,emoji:document.getElementById('aEmoji').value||'⚽',photo:pendingPhoto,photos:pendingPhotos2.filter(Boolean),sizes:document.getElementById('aTamanhos').value||'P, M, G, GG',badge:null,reviews:[]};
+  if(editId){
+    const idx=products.findIndex(p=>p.id===parseInt(editId));
+    if(idx!==-1){
+      if(pendingPhoto===null&&products[idx].photo) data.photo=products[idx].photo;
+      if(!pendingPhotos2.length&&products[idx].photos) data.photos=products[idx].photos;
+      data.reviews=products[idx].reviews||[];
+      products[idx]={...products[idx],...data};
+    }
+    cancelEdit();
+  } else {data.id=nextId++;products.push(data);}
+  save();renderProducts();renderAdminProducts();showNotif('✅ Produto salvo!');clearForm();
+}
+function editProduct(id) {
+  const p=products.find(x=>x.id===id);if(!p)return;
+  document.getElementById('aNome').value=p.name;
+  document.getElementById('aLeague').value=p.league;
+  document.getElementById('aPreco').value=p.price;
+  document.getElementById('aPrecoOld').value=p.priceOld||'';
+  document.getElementById('aTamanhos').value=p.sizes;
+  document.getElementById('aEmoji').value=p.emoji;
+  document.getElementById('editId').value=p.id;
+  document.getElementById('formTitle').textContent='Editar: '+p.name;
+  document.getElementById('cancelEditBtn').style.display='block';
+  pendingPhoto=null;pendingPhotos2=[];
+  if(p.photo){showPreview(p.photo);}else{removePhoto();}
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tabAdicionar').classList.add('active');
+  document.querySelectorAll('.tab-btn')[1].classList.add('active');
+}
+function cancelEdit(){document.getElementById('editId').value='';document.getElementById('formTitle').textContent='Novo Produto';document.getElementById('cancelEditBtn').style.display='none';clearForm();removePhoto();}
+function clearForm(){['aNome','aPreco','aPrecoOld'].forEach(id=>document.getElementById(id).value='');document.getElementById('aTamanhos').value='P, M, G, GG';document.getElementById('aEmoji').value='⚽';pendingPhoto=null;pendingPhotos2=[];}
+function deleteProduct(id){if(!confirm('Deletar este produto?'))return;products=products.filter(p=>p.id!==id);save();renderProducts();renderAdminProducts();showNotif('🗑 Removido.');}
+
+// ── UTILS ─────────────────────────────────────────────
+function showNotif(msg){const el=document.getElementById('notification');el.textContent=msg;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',3000);}
+
+renderProducts();updateCartCount();
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key==='A')openAdmin();});
+</script>
+</body>
+</html>
